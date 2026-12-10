@@ -1,0 +1,1810 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xml:base="http://knowdive.disi.unitn.it/ontology/trento-weather-language" ontologyIRI="http://knowdive.disi.unitn.it/ontology/trento-weather-language">
+    <Prefix name="" IRI="http://knowdive.disi.unitn.it/etype#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Annotation>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <Literal xml:lang="en">Trento Weather Language Teleontology</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <Literal xml:lang="en">Each gloss ends with its project identifier. C01–C16 denote entity types, C17–C32 denote controlled environmental variable names, OP denotes an object property and DP denotes a data property. Source alignments are lexical references. They imply no logical equivalence or datatype constraints.</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <Literal xml:lang="en">Broader means that the source concept is more general. Close marks an approximate match. A component, value, criterion or field supports only the stated part of a definition. Project terms express local distinctions. The Climate Analysis Ontology reference is Station in Wu et al., LinkClimate (2022), Table 1.</Literal>
+    </Annotation>
+    <Declaration>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Study_Area"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Location"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Weather_Station"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Air_Quality_Station"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Model_Grid_Location"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Reporting_Interval"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Source_Dataset"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Record"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Wet_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Heavy_Precipitation_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Dry_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Spell"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Growing_Season"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Air_Temperature"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Total_Precipitation"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Relative_Humidity"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Atmospheric_Pressure"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Rainfall"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Snowfall"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Speed"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Direction"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Surface_Air_Pressure"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Mean_Sea_Level_Pressure"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Sunshine_Duration"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Volumetric_Soil_Moisture"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_PM2_5_Concentration"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_PM10_Concentration"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Nitrogen_Dioxide_Concentration"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Ozone_Concentration"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_located_in"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_applies_at"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_describes_variable"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_covers_interval"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_comes_from_dataset"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_associated_records"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_occurs_during"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_contains_days"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_study_area_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_location_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_interval_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_dataset_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_record_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_variable_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_day_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_spell_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_season_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_station_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_name"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_latitude"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_longitude"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_elevation"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_spatial_resolution"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_start_time"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_end_time"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_seconds"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_days"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_date"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_year"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_provider"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_source_url"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_numeric_value"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_unit_symbol"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_aggregation_type"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_quality_code"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_validity_status"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_origin_type"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_definition"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_measurement_height"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_upper_layer_boundary_depth"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="http://knowdive.disi.unitn.it/etype#has_trento_weather_lower_layer_boundary_depth"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Weather_Station"/>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Location"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Air_Quality_Station"/>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Location"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Model_Grid_Location"/>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Location"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Wet_Day"/>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Day"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Heavy_Precipitation_Day"/>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Wet_Day"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Dry_Day"/>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Day"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Day"/>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Dry_Day"/>
+    </SubClassOf>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Air_Temperature"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Total_Precipitation"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Relative_Humidity"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Atmospheric_Pressure"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Rainfall"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Snowfall"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Speed"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Direction"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Surface_Air_Pressure"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Mean_Sea_Level_Pressure"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Sunshine_Duration"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Volumetric_Soil_Moisture"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_PM2_5_Concentration"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_PM10_Concentration"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Nitrogen_Dioxide_Concentration"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable"/>
+        <NamedIndividual IRI="http://knowdive.disi.unitn.it/etype#trento_weather_Ozone_Concentration"/>
+    </ClassAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment</IRI>
+        <Literal xml:lang="en">Source alignment</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment</IRI>
+        <Literal xml:lang="en">Names the source term, field or rule behind a project term and indicates the scope of the match.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Study_Area</IRI>
+        <Literal xml:lang="en">Study Area</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Study_Area</IRI>
+        <Literal xml:lang="en">The geographic area covered by the study, here the Trento area. (C01)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Study_Area</IRI>
+        <Literal xml:lang="en">schema:Place (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Study_Area</IRI>
+        <IRI>https://schema.org/Place</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Location</IRI>
+        <Literal xml:lang="en">Location</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Location</IRI>
+        <Literal xml:lang="en">A geographic position to which environmental data apply. (C02)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Location</IRI>
+        <Literal xml:lang="en">schema:Place</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Location</IRI>
+        <IRI>https://schema.org/Place</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Weather_Station</IRI>
+        <Literal xml:lang="en">Weather Station</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Weather_Station</IRI>
+        <Literal xml:lang="en">A fixed site where instruments measure weather conditions. (C03)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Weather_Station</IRI>
+        <Literal xml:lang="en">Climate Analysis Ontology, Station (close). Wu et al., LinkClimate (2022), Table 1. The local term refers specifically to a weather monitoring site.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Weather_Station</IRI>
+        <IRI>https://doi.org/10.1016/j.cageo.2022.105215</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Air_Quality_Station</IRI>
+        <Literal xml:lang="en">Air Quality Station</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Air_Quality_Station</IRI>
+        <Literal xml:lang="en">A fixed site where instruments measure concentrations of air pollutants. (C04)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Air_Quality_Station</IRI>
+        <Literal xml:lang="en">schema:Place (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Air_Quality_Station</IRI>
+        <IRI>https://schema.org/Place</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Model_Grid_Location</IRI>
+        <Literal xml:lang="en">Model Grid Location</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Model_Grid_Location</IRI>
+        <Literal xml:lang="en">The geographic position reported for the model grid point or cell that supplies a data series. (C05)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Model_Grid_Location</IRI>
+        <Literal xml:lang="en">schema:Place (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Model_Grid_Location</IRI>
+        <IRI>https://schema.org/Place</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Reporting_Interval</IRI>
+        <Literal xml:lang="en">Reporting Interval</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Reporting_Interval</IRI>
+        <Literal xml:lang="en">The time span covered by a record, an environmental day or a growing season. (C06)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Reporting_Interval</IRI>
+        <Literal xml:lang="en">time:Interval</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Reporting_Interval</IRI>
+        <IRI>http://www.w3.org/2006/time#Interval</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Source_Dataset</IRI>
+        <Literal xml:lang="en">Source Dataset</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Source_Dataset</IRI>
+        <Literal xml:lang="en">A named collection of environmental data supplied by a provider. (C07)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Source_Dataset</IRI>
+        <Literal xml:lang="en">schema:Dataset</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Source_Dataset</IRI>
+        <IRI>https://schema.org/Dataset</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Record</IRI>
+        <Literal xml:lang="en">Environmental Record</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Record</IRI>
+        <Literal xml:lang="en">An entry for one variable and interval, with its source and any available value, aggregation and quality information. (C08)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Record</IRI>
+        <Literal xml:lang="en">schema:Observation (close). The local record can hold either a station measurement or a model estimate.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Record</IRI>
+        <IRI>https://schema.org/Observation</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable</IRI>
+        <Literal xml:lang="en">Environmental Variable</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable</IRI>
+        <Literal xml:lang="en">A weather, soil or air quality quantity, with a height or depth range where relevant. (C09)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable</IRI>
+        <Literal xml:lang="en">sosa:ObservableProperty</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Variable</IRI>
+        <IRI>http://www.w3.org/ns/sosa/ObservableProperty</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Day</IRI>
+        <Literal xml:lang="en">Environmental Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Day</IRI>
+        <Literal xml:lang="en">A day at one location, identified by its date and reporting window and linked to the relevant records. (C10)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Day</IRI>
+        <Literal xml:lang="en">xsd:date and time:ProperInterval (components). The date labels the day and the proper interval represents its reporting window.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Day</IRI>
+        <IRI>http://www.w3.org/2001/XMLSchema#date</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Environmental_Day</IRI>
+        <IRI>http://www.w3.org/2006/time#ProperInterval</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wet_Day</IRI>
+        <Literal xml:lang="en">Wet Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wet_Day</IRI>
+        <Literal xml:lang="en">An environmental day with a valid daily precipitation total of at least 1 mm. (C11)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wet_Day</IRI>
+        <Literal xml:lang="en">ETCCDI wet-day criterion. Uses the daily threshold in the wet-day definition for SDII.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wet_Day</IRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Heavy_Precipitation_Day</IRI>
+        <Literal xml:lang="en">Heavy Precipitation Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Heavy_Precipitation_Day</IRI>
+        <Literal xml:lang="en">A wet day with a valid daily precipitation total of at least 20 mm. (C12)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Heavy_Precipitation_Day</IRI>
+        <Literal xml:lang="en">ETCCDI R20mm criterion. Uses only the daily precipitation threshold from the annual R20mm count.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Heavy_Precipitation_Day</IRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Dry_Day</IRI>
+        <Literal xml:lang="en">Dry Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Dry_Day</IRI>
+        <Literal xml:lang="en">An environmental day with a valid daily precipitation total below 1 mm. (C13)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Dry_Day</IRI>
+        <Literal xml:lang="en">ETCCDI CDD criterion. Uses the daily total precipitation threshold in CDD. A missing or invalid total leaves the day unclassified.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Dry_Day</IRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Day</IRI>
+        <Literal xml:lang="en">Hot Dry Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Day</IRI>
+        <Literal xml:lang="en">A dry day in April–September with a valid daily maximum air temperature of at least 30 °C. (C14)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Day</IRI>
+        <Literal xml:lang="en">ETCCDI CDD criterion and project rules. The project adds a maximum temperature threshold and an April–September restriction to the dry-day test.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Day</IRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Spell</IRI>
+        <Literal xml:lang="en">Hot Dry Spell</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Spell</IRI>
+        <Literal xml:lang="en">A run of consecutive hot dry days at one location within a single growing season. (C15)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Spell</IRI>
+        <Literal xml:lang="en">Project extension of the ETCCDI CDD criterion. The project counts only consecutive qualifying hot dry days. A day without sufficient data interrupts a confirmed run.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Hot_Dry_Spell</IRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Growing_Season</IRI>
+        <Literal xml:lang="en">Growing Season</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Growing_Season</IRI>
+        <Literal xml:lang="en">The period from 1 April through 30 September of a given year in this study. (C16)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Growing_Season</IRI>
+        <Literal xml:lang="en">USDA NALT, growing season (broader). The project fixes calendar dates for comparison across years.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Growing_Season</IRI>
+        <IRI>https://lod.nal.usda.gov/nalt/26899</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Air_Temperature</IRI>
+        <Literal xml:lang="en">Air Temperature</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Air_Temperature</IRI>
+        <Literal xml:lang="en">The temperature of the ambient air, with the height above ground specified when known. (C17)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Air_Temperature</IRI>
+        <Literal xml:lang="en">Home Weather Temperature. Open-Meteo temperature_2m, temperature_2m_max, temperature_2m_min, temperature_2m_mean.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Air_Temperature</IRI>
+        <IRI>https://www.auto.tuwien.ac.at/downloads/thinkhome/ontology/WeatherOntology.owl#Temperature</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Air_Temperature</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Total_Precipitation</IRI>
+        <Literal xml:lang="en">Total Precipitation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Total_Precipitation</IRI>
+        <Literal xml:lang="en">The total depth of liquid and frozen precipitation over an interval, in millimetres of water equivalent. (C18)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Total_Precipitation</IRI>
+        <Literal xml:lang="en">Home Weather Precipitation. Open-Meteo precipitation, precipitation_sum.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Total_Precipitation</IRI>
+        <IRI>https://www.auto.tuwien.ac.at/downloads/thinkhome/ontology/WeatherOntology.owl#Precipitation</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Total_Precipitation</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Relative_Humidity</IRI>
+        <Literal xml:lang="en">Relative Humidity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Relative_Humidity</IRI>
+        <Literal xml:lang="en">The ratio of actual to saturation water vapour pressure at the same air temperature, as a percentage. (C19)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Relative_Humidity</IRI>
+        <Literal xml:lang="en">Home Weather Humidity. Open-Meteo relative_humidity_2m.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Relative_Humidity</IRI>
+        <IRI>https://www.auto.tuwien.ac.at/downloads/thinkhome/ontology/WeatherOntology.owl#Humidity</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Relative_Humidity</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Atmospheric_Pressure</IRI>
+        <Literal xml:lang="en">Atmospheric Pressure</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Atmospheric_Pressure</IRI>
+        <Literal xml:lang="en">The pressure exerted by the air. Surface air pressure and mean sea level pressure use different reference levels. (C20)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Atmospheric_Pressure</IRI>
+        <Literal xml:lang="en">Home Weather AtmosphericPressure (broader). Open-Meteo surface_pressure and pressure_msl use distinct reference levels.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Atmospheric_Pressure</IRI>
+        <IRI>https://www.auto.tuwien.ac.at/downloads/thinkhome/ontology/WeatherOntology.owl#AtmosphericPressure</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Atmospheric_Pressure</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Rainfall</IRI>
+        <Literal xml:lang="en">Rainfall</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Rainfall</IRI>
+        <Literal xml:lang="en">The depth of rain that falls during an interval, in millimetres. (C21)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Rainfall</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo rain</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Rainfall</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Snowfall</IRI>
+        <Literal xml:lang="en">Snowfall</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Snowfall</IRI>
+        <Literal xml:lang="en">The depth of new snow that falls during an interval, in centimetres. (C22)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Snowfall</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo snowfall</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Snowfall</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Speed</IRI>
+        <Literal xml:lang="en">Wind Speed</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Speed</IRI>
+        <Literal xml:lang="en">The speed of the wind at a stated height. The daily maximum uses 10 m and the hourly series uses 100 m. (C23)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Speed</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo wind_speed_10m_max and wind_speed_100m</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Speed</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Direction</IRI>
+        <Literal xml:lang="en">Wind Direction</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Direction</IRI>
+        <Literal xml:lang="en">The direction from which the wind blows, in degrees clockwise from north. (C24)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Direction</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo wind_direction_100m</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Wind_Direction</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Surface_Air_Pressure</IRI>
+        <Literal xml:lang="en">Surface Air Pressure</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Surface_Air_Pressure</IRI>
+        <Literal xml:lang="en">Air pressure at the local surface, in hectopascals. (C25)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Surface_Air_Pressure</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo surface_pressure</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Surface_Air_Pressure</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Mean_Sea_Level_Pressure</IRI>
+        <Literal xml:lang="en">Mean Sea Level Pressure</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Mean_Sea_Level_Pressure</IRI>
+        <Literal xml:lang="en">Air pressure adjusted to mean sea level, in hectopascals. (C26)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Mean_Sea_Level_Pressure</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo pressure_msl</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Mean_Sea_Level_Pressure</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Sunshine_Duration</IRI>
+        <Literal xml:lang="en">Sunshine Duration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Sunshine_Duration</IRI>
+        <Literal xml:lang="en">The number of seconds in an interval for which direct normal irradiance exceeds 120 W/m². (C27)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Sunshine_Duration</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo sunshine_duration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Sunshine_Duration</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Volumetric_Soil_Moisture</IRI>
+        <Literal xml:lang="en">Volumetric Soil Moisture</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Volumetric_Soil_Moisture</IRI>
+        <Literal xml:lang="en">The fraction of the soil volume occupied by water in a given layer, here 0–7 cm below the surface. (C28)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Volumetric_Soil_Moisture</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo soil_moisture_0_to_7cm</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Volumetric_Soil_Moisture</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_PM2_5_Concentration</IRI>
+        <Literal xml:lang="en">PM2.5 Concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_PM2_5_Concentration</IRI>
+        <Literal xml:lang="en">The mass concentration of airborne particles in the size fraction with a nominal aerodynamic cutoff of 2.5 µm. (C29)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_PM2_5_Concentration</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo pm2_5 and APPA PM2.5</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_PM2_5_Concentration</IRI>
+        <IRI>https://open-meteo.com/en/docs/air-quality-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_PM10_Concentration</IRI>
+        <Literal xml:lang="en">PM10 Concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_PM10_Concentration</IRI>
+        <Literal xml:lang="en">The mass concentration of airborne particles in the size fraction with a nominal aerodynamic cutoff of 10 µm. (C30)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_PM10_Concentration</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo pm10 and APPA PM10</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_PM10_Concentration</IRI>
+        <IRI>https://open-meteo.com/en/docs/air-quality-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Nitrogen_Dioxide_Concentration</IRI>
+        <Literal xml:lang="en">Nitrogen Dioxide Concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Nitrogen_Dioxide_Concentration</IRI>
+        <Literal xml:lang="en">The mass of nitrogen dioxide per unit volume of ambient air. (C31)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Nitrogen_Dioxide_Concentration</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo nitrogen_dioxide and APPA Biossido di Azoto</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Nitrogen_Dioxide_Concentration</IRI>
+        <IRI>https://open-meteo.com/en/docs/air-quality-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Ozone_Concentration</IRI>
+        <Literal xml:lang="en">Ozone Concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Ozone_Concentration</IRI>
+        <Literal xml:lang="en">The mass of ozone per unit volume of ambient air. (C32)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Ozone_Concentration</IRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo ozone and APPA Ozono</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#trento_weather_Ozone_Concentration</IRI>
+        <IRI>https://open-meteo.com/en/docs/air-quality-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_located_in</IRI>
+        <Literal xml:lang="en">Located in</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_located_in</IRI>
+        <Literal xml:lang="en">Links a location to the study area that contains it. (OP01)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_located_in</IRI>
+        <Literal xml:lang="en">schema:containedInPlace</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_located_in</IRI>
+        <IRI>https://schema.org/containedInPlace</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_applies_at</IRI>
+        <Literal xml:lang="en">Applies at</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_applies_at</IRI>
+        <Literal xml:lang="en">Links an environmental day or variable to the location where the day is represented or the variable is available. (OP02)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_applies_at</IRI>
+        <Literal xml:lang="en">dcterms:spatial (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_applies_at</IRI>
+        <IRI>http://purl.org/dc/terms/spatial</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_describes_variable</IRI>
+        <Literal xml:lang="en">Describes variable</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_describes_variable</IRI>
+        <Literal xml:lang="en">Links a record to the environmental variable it describes. (OP03)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_describes_variable</IRI>
+        <Literal xml:lang="en">sosa:observedProperty (close). The local relation also applies to model estimates.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_describes_variable</IRI>
+        <IRI>http://www.w3.org/ns/sosa/observedProperty</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_covers_interval</IRI>
+        <Literal xml:lang="en">Covers interval</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_covers_interval</IRI>
+        <Literal xml:lang="en">Links a record, environmental day or growing season to its reporting interval. (OP04)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_covers_interval</IRI>
+        <Literal xml:lang="en">dcterms:temporal (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_covers_interval</IRI>
+        <IRI>http://purl.org/dc/terms/temporal</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_comes_from_dataset</IRI>
+        <Literal xml:lang="en">Comes from dataset</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_comes_from_dataset</IRI>
+        <Literal xml:lang="en">Links a record to the dataset that supplied it or from which it was derived. (OP05)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_comes_from_dataset</IRI>
+        <Literal xml:lang="en">dcterms:source (close). Covers both extraction from a source and derivation from it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_comes_from_dataset</IRI>
+        <IRI>http://purl.org/dc/terms/source</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_associated_records</IRI>
+        <Literal xml:lang="en">Associated records</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_associated_records</IRI>
+        <Literal xml:lang="en">Links an environmental day to its relevant environmental records. (OP06)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_associated_records</IRI>
+        <Literal xml:lang="en">dcterms:relation (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_associated_records</IRI>
+        <IRI>http://purl.org/dc/terms/relation</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_occurs_during</IRI>
+        <Literal xml:lang="en">Occurs during</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_occurs_during</IRI>
+        <Literal xml:lang="en">Links an environmental day or hot dry spell to the growing season in which it occurs. (OP07)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_occurs_during</IRI>
+        <Literal xml:lang="en">Project term. The project relates days and spells to a season, including events that touch its boundaries.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_contains_days</IRI>
+        <Literal xml:lang="en">Contains days</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_contains_days</IRI>
+        <Literal xml:lang="en">Links a hot dry spell to its constituent hot dry days. (OP08)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_contains_days</IRI>
+        <Literal xml:lang="en">dcterms:hasPart (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_contains_days</IRI>
+        <IRI>http://purl.org/dc/terms/hasPart</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_study_area_identifier</IRI>
+        <Literal xml:lang="en">Study area identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_study_area_identifier</IRI>
+        <Literal xml:lang="en">A unique identifier for a study area in the graph. (DP01)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_study_area_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_study_area_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_location_identifier</IRI>
+        <Literal xml:lang="en">Location identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_location_identifier</IRI>
+        <Literal xml:lang="en">A unique identifier for a location in the graph. (DP02)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_location_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_location_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_interval_identifier</IRI>
+        <Literal xml:lang="en">Interval identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_interval_identifier</IRI>
+        <Literal xml:lang="en">A unique identifier for a reporting interval in the graph. (DP03)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_interval_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_interval_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_dataset_identifier</IRI>
+        <Literal xml:lang="en">Dataset identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_dataset_identifier</IRI>
+        <Literal xml:lang="en">A unique identifier for a source dataset in the graph. (DP04)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_dataset_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_dataset_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_record_identifier</IRI>
+        <Literal xml:lang="en">Record identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_record_identifier</IRI>
+        <Literal xml:lang="en">A unique identifier for an environmental record in the graph. (DP05)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_record_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_record_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_variable_identifier</IRI>
+        <Literal xml:lang="en">Variable identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_variable_identifier</IRI>
+        <Literal xml:lang="en">A unique identifier for an environmental variable in the graph. (DP06)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_variable_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_variable_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_day_identifier</IRI>
+        <Literal xml:lang="en">Day identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_day_identifier</IRI>
+        <Literal xml:lang="en">A unique identifier for an environmental day in the graph. (DP07)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_day_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_day_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_spell_identifier</IRI>
+        <Literal xml:lang="en">Spell identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_spell_identifier</IRI>
+        <Literal xml:lang="en">A unique identifier for a hot dry spell in the graph. (DP08)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_spell_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_spell_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_season_identifier</IRI>
+        <Literal xml:lang="en">Season identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_season_identifier</IRI>
+        <Literal xml:lang="en">A unique identifier for a growing season in the graph. (DP09)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_season_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_season_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_station_identifier</IRI>
+        <Literal xml:lang="en">Station identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_station_identifier</IRI>
+        <Literal xml:lang="en">The code a provider assigns to a weather or air quality station. (DP10)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_station_identifier</IRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_station_identifier</IRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_name</IRI>
+        <Literal xml:lang="en">Name</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_name</IRI>
+        <Literal xml:lang="en">The name of a study area, location, dataset or environmental variable. (DP11)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_name</IRI>
+        <Literal xml:lang="en">schema:name</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_name</IRI>
+        <IRI>https://schema.org/name</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_latitude</IRI>
+        <Literal xml:lang="en">Latitude</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_latitude</IRI>
+        <Literal xml:lang="en">The angular position north or south of the equator, in decimal degrees. (DP12)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_latitude</IRI>
+        <Literal xml:lang="en">schema:latitude</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_latitude</IRI>
+        <IRI>https://schema.org/latitude</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_longitude</IRI>
+        <Literal xml:lang="en">Longitude</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_longitude</IRI>
+        <Literal xml:lang="en">The angular position east or west of the prime meridian, in decimal degrees. (DP13)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_longitude</IRI>
+        <Literal xml:lang="en">schema:longitude</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_longitude</IRI>
+        <IRI>https://schema.org/longitude</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_elevation</IRI>
+        <Literal xml:lang="en">Elevation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_elevation</IRI>
+        <Literal xml:lang="en">The height of a location in metres relative to the source’s reference level. (DP14)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_elevation</IRI>
+        <Literal xml:lang="en">schema:elevation (close)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_elevation</IRI>
+        <IRI>https://schema.org/elevation</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_spatial_resolution</IRI>
+        <Literal xml:lang="en">Spatial resolution</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_spatial_resolution</IRI>
+        <Literal xml:lang="en">The nominal horizontal spacing of a model grid in metres, where reported. (DP15)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_spatial_resolution</IRI>
+        <Literal xml:lang="en">dcat:spatialResolutionInMeters (close). The project records grid spacing at a model grid location.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_spatial_resolution</IRI>
+        <IRI>http://www.w3.org/ns/dcat#spatialResolutionInMeters</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_start_time</IRI>
+        <Literal xml:lang="en">Start time</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_start_time</IRI>
+        <Literal xml:lang="en">The date and time when a reporting interval or hot dry spell begins. (DP16)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_start_time</IRI>
+        <Literal xml:lang="en">schema:startTime (close)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_start_time</IRI>
+        <IRI>https://schema.org/startTime</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_end_time</IRI>
+        <Literal xml:lang="en">End time</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_end_time</IRI>
+        <Literal xml:lang="en">The date and time when a reporting interval or hot dry spell ends. (DP17)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_end_time</IRI>
+        <Literal xml:lang="en">schema:endTime (close)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_end_time</IRI>
+        <IRI>https://schema.org/endTime</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_seconds</IRI>
+        <Literal xml:lang="en">Duration in seconds</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_seconds</IRI>
+        <Literal xml:lang="en">The elapsed time of a reporting interval in seconds. (DP18)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_seconds</IRI>
+        <Literal xml:lang="en">schema:duration (close). The project records a count of elapsed seconds.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_seconds</IRI>
+        <IRI>https://schema.org/duration</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_days</IRI>
+        <Literal xml:lang="en">Duration in days</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_days</IRI>
+        <Literal xml:lang="en">The number of consecutive hot dry days in a spell. (DP19)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_days</IRI>
+        <Literal xml:lang="en">schema:duration (close). The project counts qualifying days within a spell.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_duration_in_days</IRI>
+        <IRI>https://schema.org/duration</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_date</IRI>
+        <Literal xml:lang="en">Date</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_date</IRI>
+        <Literal xml:lang="en">The calendar date assigned to an environmental day. (DP20)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_date</IRI>
+        <Literal xml:lang="en">xsd:date (value). A reference for the meaning of the value only.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_date</IRI>
+        <IRI>http://www.w3.org/2001/XMLSchema#date</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_year</IRI>
+        <Literal xml:lang="en">Year</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_year</IRI>
+        <Literal xml:lang="en">The calendar year of a growing season. (DP21)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_year</IRI>
+        <Literal xml:lang="en">xsd:gYear (value). A reference for the meaning of the value only.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_year</IRI>
+        <IRI>http://www.w3.org/2001/XMLSchema#gYear</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_provider</IRI>
+        <Literal xml:lang="en">Provider</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_provider</IRI>
+        <Literal xml:lang="en">The name of the organisation or service that supplies a dataset. (DP22)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_provider</IRI>
+        <Literal xml:lang="en">schema:provider (close). The project stores the provider name as text.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_provider</IRI>
+        <IRI>https://schema.org/provider</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_source_url</IRI>
+        <Literal xml:lang="en">Source URL</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_source_url</IRI>
+        <Literal xml:lang="en">The web address used to identify or access a source dataset. (DP23)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_source_url</IRI>
+        <Literal xml:lang="en">schema:url (close)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_source_url</IRI>
+        <IRI>https://schema.org/url</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_numeric_value</IRI>
+        <Literal xml:lang="en">Numeric value</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_numeric_value</IRI>
+        <Literal xml:lang="en">The numerical result in a record, when available. (DP24)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_numeric_value</IRI>
+        <Literal xml:lang="en">schema:value (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_numeric_value</IRI>
+        <IRI>https://schema.org/value</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_unit_symbol</IRI>
+        <Literal xml:lang="en">Unit symbol</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_unit_symbol</IRI>
+        <Literal xml:lang="en">The symbol for the unit in which a record expresses its result. (DP25)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_unit_symbol</IRI>
+        <Literal xml:lang="en">schema:unitText (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_unit_symbol</IRI>
+        <IRI>https://schema.org/unitText</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_aggregation_type</IRI>
+        <Literal xml:lang="en">Aggregation type</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_aggregation_type</IRI>
+        <Literal xml:lang="en">The operation applied over an interval, such as sum, mean, minimum or maximum. (DP26)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_aggregation_type</IRI>
+        <Literal xml:lang="en">schema:statType (close). Schema.org describes a statistical variable. The project records the operation on each environmental record.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_aggregation_type</IRI>
+        <IRI>https://schema.org/statType</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_quality_code</IRI>
+        <Literal xml:lang="en">Quality code</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_quality_code</IRI>
+        <Literal xml:lang="en">A provider’s flag for the quality of a record. (DP27)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_quality_code</IRI>
+        <Literal xml:lang="en">Source field or label. Meteotrentino quality_code</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_validity_status</IRI>
+        <Literal xml:lang="en">Validity status</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_validity_status</IRI>
+        <Literal xml:lang="en">Whether a record meets the project’s criteria for use in analysis. (DP28)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_validity_status</IRI>
+        <Literal xml:lang="en">Project term. The project checks eligibility for analysis separately from the provider’s quality flag.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_origin_type</IRI>
+        <Literal xml:lang="en">Origin type</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_origin_type</IRI>
+        <Literal xml:lang="en">Whether a result comes from station measurements or model estimates. Aggregates retain that origin. (DP29)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_origin_type</IRI>
+        <Literal xml:lang="en">Project term. The project distinguishes measured from modelled values, including derived aggregates.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_definition</IRI>
+        <Literal xml:lang="en">Definition</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_definition</IRI>
+        <Literal xml:lang="en">A description of what an environmental variable represents. (DP30)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_definition</IRI>
+        <Literal xml:lang="en">skos:definition (close). The project stores the definition as a text value.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_definition</IRI>
+        <IRI>http://www.w3.org/2004/02/skos/core#definition</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_measurement_height</IRI>
+        <Literal xml:lang="en">Measurement height</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_measurement_height</IRI>
+        <Literal xml:lang="en">The height in metres above the reference surface at which a quantity is measured or modelled. (DP31)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_measurement_height</IRI>
+        <Literal xml:lang="en">Project term. For example, Open-Meteo temperature_2m specifies a height of 2 m.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_measurement_height</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_upper_layer_boundary_depth</IRI>
+        <Literal xml:lang="en">Upper layer boundary depth</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_upper_layer_boundary_depth</IRI>
+        <Literal xml:lang="en">The depth in metres from the surface to the shallower boundary of a soil layer. (DP32)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_upper_layer_boundary_depth</IRI>
+        <Literal xml:lang="en">Project term. For Open-Meteo soil_moisture_0_to_7cm the upper boundary is 0 m.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_upper_layer_boundary_depth</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#label"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_lower_layer_boundary_depth</IRI>
+        <Literal xml:lang="en">Lower layer boundary depth</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#comment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_lower_layer_boundary_depth</IRI>
+        <Literal xml:lang="en">The depth in metres from the surface to the deeper boundary of a soil layer. (DP33)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://knowdive.disi.unitn.it/etype#trento_weather_source_alignment"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_lower_layer_boundary_depth</IRI>
+        <Literal xml:lang="en">Project term. For Open-Meteo soil_moisture_0_to_7cm the lower boundary is 0.07 m.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="http://www.w3.org/2000/01/rdf-schema#seeAlso"/>
+        <IRI>http://knowdive.disi.unitn.it/etype#has_trento_weather_lower_layer_boundary_depth</IRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+</Ontology>
