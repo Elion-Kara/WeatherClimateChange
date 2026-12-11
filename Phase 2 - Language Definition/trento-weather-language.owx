@@ -693,7 +693,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
         <AbbreviatedIRI>:has_trento_weather_occurs_during</AbbreviatedIRI>
-        <Literal xml:lang="en">Project term. The project relates days and spells to a season, including events that touch its boundaries.</Literal>
+        <Literal xml:lang="en">Project term. The project relates days and spells to a season.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -703,7 +703,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
         <AbbreviatedIRI>:has_trento_weather_origin_type</AbbreviatedIRI>
-        <Literal xml:lang="en">Project term. The project distinguishes measured from modelled values, including derived aggregates.</Literal>
+        <Literal xml:lang="en">Project term. The project distinguishes measured from modeled values.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -1078,7 +1078,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
         <AbbreviatedIRI>:trento_weather_Hot_Dry_Day</AbbreviatedIRI>
-        <Literal xml:lang="en">ETCCDI CDD criterion and project rules. This project adds a maximum temperature threshold and an April–September restriction to the dry-day conditions.</Literal>
+        <Literal xml:lang="en">ETCCDI CDD criterion and project rules. The project adds a maximum temperature threshold and an April–September restriction to the dry-day conditions.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -1093,7 +1093,7 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
         <AbbreviatedIRI>:trento_weather_Hot_Dry_Spell</AbbreviatedIRI>
-        <Literal xml:lang="en">Project extension of the ETCCDI CDD criterion. The project counts only consecutive qualifying hot dry days. A day without sufficient data interrupts a confirmed run.</Literal>
+        <Literal xml:lang="en">Project extension of the ETCCDI CDD criterion. The project counts only consecutive qualifying hot dry days.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
