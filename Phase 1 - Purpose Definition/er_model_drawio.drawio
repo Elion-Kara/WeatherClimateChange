@@ -1,0 +1,447 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagina-1" id="-Ow1fxfEza2kH3uN5CR4">
+    <mxGraphModel dx="1645" dy="1033" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;---\nconfig:\n  themeVariables:\n    fontSize: \&quot;16px\&quot;\n    fontFamily: \&quot;Arial\&quot;\n  themeCSS: |\n    .edgeLabel, .edgeLabel p, .edgeLabel span {\n      font-size: 18px !important;\n      font-weight: 600 !important;\n    }\n    .edgeTerminals, .edgeTerminals p, .edgeTerminals span {\n      font-size: 16px !important;\n    }\n  class:\n    nodeSpacing: 25\n    rankSpacing: 50\n    diagramPadding: 5\n---\n\nclassDiagram\n    direction TB\n\n    %% COMMON ENTITIES\n\n    class StudyArea[\&quot;Study Area\&quot;] {\n        string areaID PK\n        string name\n    }\n\n    class Location {\n        string locationID PK\n        string name\n        float latitude [0..1]\n        float longitude [0..1]\n        float elevation [0..1]\n    }\n\n    class ReportingInterval[\&quot;Reporting Interval\&quot;] {\n        string intervalID PK\n        datetime startTime\n        datetime endTime\n        long durationSeconds\n    }\n\n    class SourceDataset[\&quot;Source Dataset\&quot;] {\n        string datasetID PK\n        string name\n        string provider\n        string sourceURL\n    }\n\n    %% CORE ENTITIES\n\n    class WeatherStation[\&quot;Weather Station\&quot;] {\n        string stationIdentifier\n    }\n\n    class AirQualityStation[\&quot;Air Quality Station\&quot;] {\n        string stationIdentifier\n    }\n\n    class ModelGridLocation[\&quot;Model Grid Location\&quot;] {\n        float spatialResolutionM [0..1]\n    }\n\n    class EnvironmentalRecord[\&quot;Environmental Record\&quot;] {\n        string recordID PK\n        float numericValue [0..1]\n        string unitSymbol\n        string aggregationType\n        string qualityCode [0..1]\n        boolean isValid\n        string originType\n    }\n\n    class EnvironmentalVariable[\&quot;Environmental Variable\&quot;] {\n        string variableID PK\n        string name\n        string definition\n        float heightM [0..1]\n        float depthFromM [0..1]\n        float depthToM [0..1]\n    }\n\n    class EnvironmentalDay[\&quot;Environmental Day\&quot;] {\n        string dayID PK\n        datetime date\n    }\n\n    %% CONTEXTUAL ENTITIES\n\n    class WetDay[\&quot;Wet Day\&quot;] {\n        Rule: P ≥ 1 mm\n    }\n\n    class HeavyPrecipitationDay[\&quot;Heavy Precipitation Day\&quot;] {\n        Rule: P ≥ 20 mm\n    }\n\n    class DryDay[\&quot;Dry Day\&quot;] {\n        Rule: P below 1 mm\n    }\n\n    class HotDryDay[\&quot;Hot Dry Day\&quot;] {\n        Rule: dry and Tmax ≥ 30 °C\n        April–September\n    }\n\n    class HotDrySpell[\&quot;Hot Dry Spell\&quot;] {\n        string spellID PK\n        datetime startTime\n        datetime endTime\n        int durationDays\n    }\n\n    class GrowingSeason[\&quot;Growing Season\&quot;] {\n        string seasonID PK\n        int year\n        April–September\n    }\n\n    %% INHERITANCE\n\n    Location &lt;|-- WeatherStation\n    Location &lt;|-- AirQualityStation\n    Location &lt;|-- ModelGridLocation\n\n    EnvironmentalDay &lt;|-- WetDay\n    WetDay &lt;|-- HeavyPrecipitationDay\n    EnvironmentalDay &lt;|-- DryDay\n    DryDay &lt;|-- HotDryDay\n\n    %% OBJECT PROPERTIES\n\n    Location \&quot;0..*\&quot; --&gt; \&quot;1\&quot; StudyArea : located in\n\n    EnvironmentalRecord \&quot;0..*\&quot; --&gt; \&quot;1\&quot; Location : applies at\n    EnvironmentalRecord \&quot;0..*\&quot; --&gt; \&quot;1\&quot; EnvironmentalVariable : describes variable\n    EnvironmentalRecord \&quot;0..*\&quot; --&gt; \&quot;1\&quot; ReportingInterval : covers interval\n    EnvironmentalRecord \&quot;0..*\&quot; --&gt; \&quot;1\&quot; SourceDataset : comes from dataset\n\n    EnvironmentalDay \&quot;0..*\&quot; --&gt; \&quot;1\&quot; Location : applies at\n    EnvironmentalDay \&quot;0..*\&quot; --&gt; \&quot;1..*\&quot; EnvironmentalRecord : associated records\n    EnvironmentalDay \&quot;0..*\&quot; --&gt; \&quot;1\&quot; ReportingInterval : covers interval\n    EnvironmentalDay \&quot;0..*\&quot; --&gt; \&quot;0..1\&quot; GrowingSeason : occurs during\n\n    HotDrySpell \&quot;0..1\&quot; --&gt; \&quot;1..*\&quot; HotDryDay : contains days\n    HotDrySpell \&quot;0..*\&quot; --&gt; \&quot;1\&quot; GrowingSeason : occurs during\n\n    GrowingSeason \&quot;0..*\&quot; --&gt; \&quot;1\&quot; ReportingInterval : covers interval\n\n    %% COMMON - BLUE\n\n    style StudyArea fill:#D6E7F9,stroke:#426B96,color:#172635\n    style Location fill:#D6E7F9,stroke:#426B96,color:#172635\n    style ReportingInterval fill:#D6E7F9,stroke:#426B96,color:#172635\n    style SourceDataset fill:#D6E7F9,stroke:#426B96,color:#172635\n\n    %% CORE - GREEN\n\n    style WeatherStation fill:#D9F1D6,stroke:#52834C,color:#172635\n    style AirQualityStation fill:#D9F1D6,stroke:#52834C,color:#172635\n    style ModelGridLocation fill:#D9F1D6,stroke:#52834C,color:#172635\n    style EnvironmentalRecord fill:#D9F1D6,stroke:#52834C,color:#172635\n    style EnvironmentalVariable fill:#D9F1D6,stroke:#52834C,color:#172635\n    style EnvironmentalDay fill:#D9F1D6,stroke:#52834C,color:#172635\n\n    %% CONTEXTUAL - RED\n\n    style WetDay fill:#F8D5D1,stroke:#A65B54,color:#172635\n    style HeavyPrecipitationDay fill:#F8D5D1,stroke:#A65B54,color:#172635\n    style DryDay fill:#F8D5D1,stroke:#A65B54,color:#172635\n    style HotDryDay fill:#F8D5D1,stroke:#A65B54,color:#172635\n    style HotDrySpell fill:#F8D5D1,stroke:#A65B54,color:#172635\n    style GrowingSeason fill:#F8D5D1,stroke:#A65B54,color:#172635&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="Vak-P5ijVu123JkOz5qO-6">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Study Area&lt;/b&gt;" mermaidId="n:StudyArea" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D6E7F9;whiteSpace=wrap;fillColor=#D6E7F9;strokeColor=#426B96;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Study Area&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-7">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D6E7F9;whiteSpace=wrap;fillColor=#D6E7F9;strokeColor=#426B96;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="120" width="181" x="1380" y="1756" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-8" parent="Vak-P5ijVu123JkOz5qO-7" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string areaID PK" vertex="1">
+          <mxGeometry height="24" width="181" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-9" parent="Vak-P5ijVu123JkOz5qO-7" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string name" vertex="1">
+          <mxGeometry height="24" width="181" y="84" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Location&lt;/b&gt;" mermaidId="n:Location" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D6E7F9;whiteSpace=wrap;fillColor=#D6E7F9;strokeColor=#426B96;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Location&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-11">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D6E7F9;whiteSpace=wrap;fillColor=#D6E7F9;strokeColor=#426B96;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="192" width="194" x="733" y="1496" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-12" parent="Vak-P5ijVu123JkOz5qO-11" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string locationID PK" vertex="1">
+          <mxGeometry height="24" width="194" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-13" parent="Vak-P5ijVu123JkOz5qO-11" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string name" vertex="1">
+          <mxGeometry height="24" width="194" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-14" parent="Vak-P5ijVu123JkOz5qO-11" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="float latitude [0..1]" vertex="1">
+          <mxGeometry height="24" width="194" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-15" parent="Vak-P5ijVu123JkOz5qO-11" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="float longitude [0..1]" vertex="1">
+          <mxGeometry height="24" width="194" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-16" parent="Vak-P5ijVu123JkOz5qO-11" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="float elevation [0..1]" vertex="1">
+          <mxGeometry height="24" width="194" y="156" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Reporting Interval&lt;/b&gt;" mermaidId="n:ReportingInterval" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D6E7F9;whiteSpace=wrap;fillColor=#D6E7F9;strokeColor=#426B96;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Reporting Interval&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-18">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D6E7F9;whiteSpace=wrap;fillColor=#D6E7F9;strokeColor=#426B96;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="168" width="243" x="1530" y="1480" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-19" parent="Vak-P5ijVu123JkOz5qO-18" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string intervalID PK" vertex="1">
+          <mxGeometry height="24" width="243" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-20" parent="Vak-P5ijVu123JkOz5qO-18" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="datetime startTime" vertex="1">
+          <mxGeometry height="24" width="243" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-21" parent="Vak-P5ijVu123JkOz5qO-18" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="datetime endTime" vertex="1">
+          <mxGeometry height="24" width="243" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-22" parent="Vak-P5ijVu123JkOz5qO-18" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="long durationSeconds" vertex="1">
+          <mxGeometry height="24" width="243" y="132" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Source Dataset&lt;/b&gt;" mermaidId="n:SourceDataset" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D6E7F9;whiteSpace=wrap;fillColor=#D6E7F9;strokeColor=#426B96;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Source Dataset&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-24">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D6E7F9;whiteSpace=wrap;fillColor=#D6E7F9;strokeColor=#426B96;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="168" width="217" x="1278" y="1480" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-25" parent="Vak-P5ijVu123JkOz5qO-24" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string datasetID PK" vertex="1">
+          <mxGeometry height="24" width="217" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-26" parent="Vak-P5ijVu123JkOz5qO-24" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string name" vertex="1">
+          <mxGeometry height="24" width="217" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-27" parent="Vak-P5ijVu123JkOz5qO-24" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string provider" vertex="1">
+          <mxGeometry height="24" width="217" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-28" parent="Vak-P5ijVu123JkOz5qO-24" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string sourceURL" vertex="1">
+          <mxGeometry height="24" width="217" y="132" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Weather Station&lt;/b&gt;" mermaidId="n:WeatherStation" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Weather Station&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-30">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="96" width="234" x="470" y="1780" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-31" parent="Vak-P5ijVu123JkOz5qO-30" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string stationIdentifier" vertex="1">
+          <mxGeometry height="24" width="234" y="60" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Air Quality Station&lt;/b&gt;" mermaidId="n:AirQualityStation" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Air Quality Station&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-33">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="96" width="240" x="733" y="1780" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-34" parent="Vak-P5ijVu123JkOz5qO-33" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string stationIdentifier" vertex="1">
+          <mxGeometry height="24" width="240" y="60" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Model Grid Location&lt;/b&gt;" mermaidId="n:ModelGridLocation" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Model Grid Location&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-36">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="96" width="305" x="997" y="1780" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-37" parent="Vak-P5ijVu123JkOz5qO-36" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="float spatialResolutionM [0..1]" vertex="1">
+          <mxGeometry height="24" width="305" y="60" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Environmental Record&lt;/b&gt;" mermaidId="n:EnvironmentalRecord" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Environmental Record&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-39">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="240" width="276" x="860" y="1080" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-40" parent="Vak-P5ijVu123JkOz5qO-39" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string recordID PK" vertex="1">
+          <mxGeometry height="24" width="276" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-41" parent="Vak-P5ijVu123JkOz5qO-39" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="float numericValue [0..1]" vertex="1">
+          <mxGeometry height="24" width="276" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-42" parent="Vak-P5ijVu123JkOz5qO-39" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string unitSymbol" vertex="1">
+          <mxGeometry height="24" width="276" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-43" parent="Vak-P5ijVu123JkOz5qO-39" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string aggregationType" vertex="1">
+          <mxGeometry height="24" width="276" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-44" parent="Vak-P5ijVu123JkOz5qO-39" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string qualityCode [0..1]" vertex="1">
+          <mxGeometry height="24" width="276" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-45" parent="Vak-P5ijVu123JkOz5qO-39" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="boolean isValid" vertex="1">
+          <mxGeometry height="24" width="276" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-46" parent="Vak-P5ijVu123JkOz5qO-39" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string originType" vertex="1">
+          <mxGeometry height="24" width="276" y="204" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Environmental Variable&lt;/b&gt;" mermaidId="n:EnvironmentalVariable" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Environmental Variable&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-48">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="216" width="271" x="967" y="1480" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-49" parent="Vak-P5ijVu123JkOz5qO-48" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string variableID PK" vertex="1">
+          <mxGeometry height="24" width="271" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-50" parent="Vak-P5ijVu123JkOz5qO-48" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string name" vertex="1">
+          <mxGeometry height="24" width="271" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-51" parent="Vak-P5ijVu123JkOz5qO-48" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string definition" vertex="1">
+          <mxGeometry height="24" width="271" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-52" parent="Vak-P5ijVu123JkOz5qO-48" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="float heightM [0..1]" vertex="1">
+          <mxGeometry height="24" width="271" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-53" parent="Vak-P5ijVu123JkOz5qO-48" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="float depthFromM [0..1]" vertex="1">
+          <mxGeometry height="24" width="271" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-54" parent="Vak-P5ijVu123JkOz5qO-48" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="float depthToM [0..1]" vertex="1">
+          <mxGeometry height="24" width="271" y="180" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Environmental Day&lt;/b&gt;" mermaidId="n:EnvironmentalDay" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Environmental Day&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-56">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D9F1D6;whiteSpace=wrap;fillColor=#D9F1D6;strokeColor=#52834C;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="120" width="203" x="1302" y="1068" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-57" parent="Vak-P5ijVu123JkOz5qO-56" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string dayID PK" vertex="1">
+          <mxGeometry height="24" width="203" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-58" parent="Vak-P5ijVu123JkOz5qO-56" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="datetime date" vertex="1">
+          <mxGeometry height="24" width="203" y="84" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Wet Day&lt;/b&gt;" mermaidId="n:WetDay" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Wet Day&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-60">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="96" width="164" x="542" y="1200" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-61" parent="Vak-P5ijVu123JkOz5qO-60" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="Rule: P ≥ 1 mm" vertex="1">
+          <mxGeometry height="24" width="164" y="60" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Heavy Precipitation Day&lt;/b&gt;" mermaidId="n:HeavyPrecipitationDay" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Heavy Precipitation Day&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-63">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="96" width="229" x="510" y="1360" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-64" parent="Vak-P5ijVu123JkOz5qO-63" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="Rule: P ≥ 20 mm" vertex="1">
+          <mxGeometry height="24" width="229" y="60" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Dry Day&lt;/b&gt;" mermaidId="n:DryDay" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Dry Day&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-66">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="96" width="196" x="1577" y="1060" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-67" parent="Vak-P5ijVu123JkOz5qO-66" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="Rule: P below 1 mm" vertex="1">
+          <mxGeometry height="24" width="196" y="60" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Hot Dry Day&lt;/b&gt;" mermaidId="n:HotDryDay" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Hot Dry Day&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-69">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="120" width="265" x="1845" y="1036" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-70" parent="Vak-P5ijVu123JkOz5qO-69" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="Rule: dry and Tmax ≥ 30 °C" vertex="1">
+          <mxGeometry height="24" width="265" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-71" parent="Vak-P5ijVu123JkOz5qO-69" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="April–September" vertex="1">
+          <mxGeometry height="24" width="265" y="84" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Hot Dry Spell&lt;/b&gt;" mermaidId="n:HotDrySpell" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Hot Dry Spell&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-73">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="168" width="204" x="1910" y="1230" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-74" parent="Vak-P5ijVu123JkOz5qO-73" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string spellID PK" vertex="1">
+          <mxGeometry height="24" width="204" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-75" parent="Vak-P5ijVu123JkOz5qO-73" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="datetime startTime" vertex="1">
+          <mxGeometry height="24" width="204" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-76" parent="Vak-P5ijVu123JkOz5qO-73" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="datetime endTime" vertex="1">
+          <mxGeometry height="24" width="204" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-77" parent="Vak-P5ijVu123JkOz5qO-73" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="int durationDays" vertex="1">
+          <mxGeometry height="24" width="204" y="132" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;Growing Season&lt;/b&gt;" mermaidId="n:GrowingSeason" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Growing Season&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-79">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#F8D5D1;whiteSpace=wrap;fillColor=#F8D5D1;strokeColor=#A65B54;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" vertex="1">
+            <mxGeometry height="144" width="221" x="1654" y="1254" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-80" parent="Vak-P5ijVu123JkOz5qO-79" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="string seasonID PK" vertex="1">
+          <mxGeometry height="24" width="221" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-81" parent="Vak-P5ijVu123JkOz5qO-79" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="int year" vertex="1">
+          <mxGeometry height="24" width="221" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-82" parent="Vak-P5ijVu123JkOz5qO-79" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;" value="April–September" vertex="1">
+          <mxGeometry height="24" width="221" y="108" as="geometry" />
+        </mxCell>
+        <UserObject label="" mermaidId="e:Location-&gt;WeatherStation#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.23;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="Vak-P5ijVu123JkOz5qO-84">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.23;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="Vak-P5ijVu123JkOz5qO-30">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="777.6" y="1740" />
+                <mxPoint x="587" y="1740" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:Location-&gt;AirQualityStation#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.41;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="Vak-P5ijVu123JkOz5qO-85">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.41;exitY=1;entryX=0.332;entryY=0.015;strokeWidth=2;sourcePerimeterSpacing=9.25;entryDx=0;entryDy=0;entryPerimeter=0;" target="Vak-P5ijVu123JkOz5qO-33">
+            <mxGeometry relative="1" x="0.5421" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:Location-&gt;ModelGridLocation#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.59;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="Vak-P5ijVu123JkOz5qO-86">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.59;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="Vak-P5ijVu123JkOz5qO-36">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="847.5" y="1760" />
+                <mxPoint x="1149.5" y="1760" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EnvironmentalDay-&gt;WetDay#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.18;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="Vak-P5ijVu123JkOz5qO-87">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="Vak-P5ijVu123JkOz5qO-60">
+            <mxGeometry relative="1" x="0.3082" as="geometry">
+              <Array as="points">
+                <mxPoint x="1403.5" y="1020" />
+                <mxPoint x="624" y="1020" />
+              </Array>
+              <mxPoint x="1338.5" y="1060" as="sourcePoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:WetDay-&gt;HeavyPrecipitationDay#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="Vak-P5ijVu123JkOz5qO-88">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-60" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" target="Vak-P5ijVu123JkOz5qO-63">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:EnvironmentalDay-&gt;DryDay#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.69;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="Vak-P5ijVu123JkOz5qO-89">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-57" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;strokeWidth=2;sourcePerimeterSpacing=9.25;entryX=0;entryY=0.75;entryDx=0;entryDy=0;exitX=0.996;exitY=0.181;exitDx=0;exitDy=0;exitPerimeter=0;" target="Vak-P5ijVu123JkOz5qO-66">
+            <mxGeometry relative="1" x="0.9426" as="geometry">
+              <mxPoint x="1510" y="1150" as="sourcePoint" />
+              <mxPoint x="1530" y="1140.2" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:DryDay-&gt;HotDryDay#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.35;entryY=0;strokeWidth=2;sourcePerimeterSpacing=9.25;" mermaidBaseValue="" id="Vak-P5ijVu123JkOz5qO-90">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-66" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;startFill=0;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#000000;strokeWidth=2;sourcePerimeterSpacing=9.25;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.002;entryY=0.56;entryDx=0;entryDy=0;entryPerimeter=0;" target="Vak-P5ijVu123JkOz5qO-71">
+            <mxGeometry relative="1" x="0.2983" as="geometry">
+              <Array as="points">
+                <mxPoint x="1845.5" y="1132" />
+              </Array>
+              <mxPoint x="1760" y="1180" as="sourcePoint" />
+              <mxPoint x="1840" y="1150" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="located in" mermaidId="e:Location-&gt;StudyArea#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.77;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;" mermaidBaseValue="located in" id="Vak-P5ijVu123JkOz5qO-91">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.77;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;" target="Vak-P5ijVu123JkOz5qO-7">
+            <mxGeometry relative="1" x="-0.0002" as="geometry">
+              <Array as="points">
+                <mxPoint x="882.4" y="1740" />
+                <mxPoint x="1470.5" y="1740" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="applies at" mermaidId="e:EnvironmentalRecord-&gt;Location#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.22;exitY=1;entryX=0.65;entryY=0;strokeWidth=2;" mermaidBaseValue="applies at" id="Vak-P5ijVu123JkOz5qO-94">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;entryX=0.75;entryY=0;strokeWidth=2;entryDx=0;entryDy=0;" target="Vak-P5ijVu123JkOz5qO-11">
+            <mxGeometry relative="1" x="-0.04" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points">
+                <mxPoint x="878.5" y="1470" />
+              </Array>
+              <mxPoint x="1030" y="1480" as="sourcePoint" />
+              <mxPoint x="859.1000000000004" y="1627.9999999999995" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="describes variable" mermaidId="e:EnvironmentalRecord-&gt;EnvironmentalVariable#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.41;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;" mermaidBaseValue="describes variable" id="Vak-P5ijVu123JkOz5qO-97">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;entryX=0.5;entryY=0;strokeWidth=2;" target="Vak-P5ijVu123JkOz5qO-48">
+            <mxGeometry relative="1" x="0.1901" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points">
+                <mxPoint x="960" y="1344" />
+                <mxPoint x="960" y="1430" />
+                <mxPoint x="1102.5" y="1430" />
+              </Array>
+              <mxPoint x="960" y="1320" as="sourcePoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="covers interval" mermaidId="e:EnvironmentalRecord-&gt;ReportingInterval#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.78;exitY=1;entryX=0.27;entryY=0;strokeWidth=2;" mermaidBaseValue="covers interval" id="Vak-P5ijVu123JkOz5qO-100">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-39" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.78;exitY=1;entryX=0.27;entryY=0;strokeWidth=2;" target="Vak-P5ijVu123JkOz5qO-18">
+            <mxGeometry relative="1" x="-0.0645" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points">
+                <mxPoint x="1075.3" y="1376" />
+                <mxPoint x="1595.6" y="1376" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="comes from dataset" mermaidId="e:EnvironmentalRecord-&gt;SourceDataset#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.59;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;" mermaidBaseValue="comes from dataset" id="Vak-P5ijVu123JkOz5qO-103">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;entryX=0.5;entryY=0;strokeWidth=2;" target="Vak-P5ijVu123JkOz5qO-24">
+            <mxGeometry relative="1" x="0.0979" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points">
+                <mxPoint x="1000" y="1410" />
+                <mxPoint x="1386.5" y="1410" />
+              </Array>
+              <mxPoint x="1000" y="1320" as="sourcePoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="applies at" mermaidId="e:EnvironmentalDay-&gt;Location#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.31;exitY=1;entryX=0.35;entryY=0;strokeWidth=2;" mermaidBaseValue="applies at" id="Vak-P5ijVu123JkOz5qO-106">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.25;exitY=0;entryX=0.35;entryY=0;strokeWidth=2;exitDx=0;exitDy=0;" target="Vak-P5ijVu123JkOz5qO-11">
+            <mxGeometry relative="1" x="-0.1535" as="geometry">
+              <Array as="points">
+                <mxPoint x="1352.8" y="1050" />
+                <mxPoint x="800.9" y="1050" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="associated records" mermaidId="e:EnvironmentalDay-&gt;EnvironmentalRecord#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.43;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;" mermaidBaseValue="associated records" id="Vak-P5ijVu123JkOz5qO-109">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;strokeWidth=2;entryX=1;entryY=0.18;entryDx=0;entryDy=0;entryPerimeter=0;" target="Vak-P5ijVu123JkOz5qO-39">
+            <mxGeometry relative="1" x="-0.0662" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points">
+                <mxPoint x="1302" y="1122" />
+                <mxPoint x="1140" y="1122" />
+                <mxPoint x="1140" y="1123.2" />
+              </Array>
+              <mxPoint x="1302" y="1120" as="sourcePoint" />
+              <mxPoint x="1170" y="1190" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="covers interval" mermaidId="e:EnvironmentalDay-&gt;ReportingInterval#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.56;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;" mermaidBaseValue="covers interval" id="Vak-P5ijVu123JkOz5qO-112">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;entryX=0.38;entryY=0;strokeWidth=2;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="Vak-P5ijVu123JkOz5qO-18">
+            <mxGeometry relative="1" x="-0.1445" as="geometry">
+              <mxPoint x="1" as="offset" />
+              <Array as="points">
+                <mxPoint x="1403.5" y="1310" />
+                <mxPoint x="1622.3" y="1310" />
+              </Array>
+              <mxPoint x="1410" y="1210" as="sourcePoint" />
+              <mxPoint x="1622.3400000000001" y="1466.1839999999997" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="occurs during" mermaidId="e:EnvironmentalDay-&gt;GrowingSeason#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.82;exitY=1;entryX=0.35;entryY=0;strokeWidth=2;" mermaidBaseValue="occurs during" id="Vak-P5ijVu123JkOz5qO-115">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;strokeWidth=2;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.003;entryY=0.113;entryDx=0;entryDy=0;entryPerimeter=0;" target="Vak-P5ijVu123JkOz5qO-79">
+            <mxGeometry relative="1" x="0.1784" as="geometry">
+              <mxPoint as="offset" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="contains days" mermaidId="e:HotDrySpell-&gt;HotDryDay#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.35;exitY=1;entryX=0.65;entryY=0;strokeWidth=2;" mermaidBaseValue="contains days" id="Vak-P5ijVu123JkOz5qO-118">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-73" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;entryX=0.5;entryY=1;strokeWidth=2;entryDx=0;entryDy=0;exitX=0.333;exitY=0.001;exitDx=0;exitDy=0;exitPerimeter=0;" target="Vak-P5ijVu123JkOz5qO-69">
+            <mxGeometry relative="1" x="-0.064" y="-2" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points">
+                <mxPoint x="1977.9" y="1210" />
+                <mxPoint x="1987" y="1210" />
+                <mxPoint x="1987" y="1205" />
+                <mxPoint x="1977.5" y="1205" />
+              </Array>
+              <mxPoint x="2000" y="1202" as="sourcePoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="occurs during" mermaidId="e:HotDrySpell-&gt;GrowingSeason#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.65;exitY=1;entryX=0.65;entryY=0;strokeWidth=2;" mermaidBaseValue="occurs during" id="Vak-P5ijVu123JkOz5qO-121">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-73" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;entryX=0.75;entryY=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="Vak-P5ijVu123JkOz5qO-79">
+            <mxGeometry relative="1" x="0.0475" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points">
+                <mxPoint x="2012" y="1450" />
+                <mxPoint x="1819.8" y="1450" />
+              </Array>
+              <mxPoint x="2053.65" y="1202" as="sourcePoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="covers interval" mermaidId="e:GrowingSeason-&gt;ReportingInterval#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.5;exitY=1;entryX=0.73;entryY=0;strokeWidth=2;" mermaidBaseValue="covers interval" id="Vak-P5ijVu123JkOz5qO-124">
+          <mxCell edge="1" parent="Vak-P5ijVu123JkOz5qO-6" source="Vak-P5ijVu123JkOz5qO-79" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=Arial;fontColor=#28253D;exitX=0.25;exitY=1;strokeWidth=2;exitDx=0;exitDy=0;">
+            <mxGeometry relative="1" x="-0.0343" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points">
+                <mxPoint x="1709.3" y="1450" />
+                <mxPoint x="1710" y="1624" />
+                <mxPoint x="1709.3" y="1480" />
+              </Array>
+              <mxPoint x="1710" y="1480" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Focus&lt;/b&gt;" mermaidId="n:SourceDataset" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#D6E7F9;whiteSpace=wrap;fillColor=#D6E7F9;strokeColor=#426B96;fontColor=#172635;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Source Dataset&lt;/b&gt;" id="Vak-P5ijVu123JkOz5qO-141">
+          <mxCell parent="Vak-P5ijVu123JkOz5qO-6" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=none;whiteSpace=wrap;fontFamily=Arial;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fillColor=none;strokeColor=#666666;fontColor=#333333;" vertex="1">
+            <mxGeometry height="144" width="217" x="1860" y="1710" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-144" parent="Vak-P5ijVu123JkOz5qO-141" style="text;fontSize=16;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fillColor=light-dark(#D6E7F9,#1B2A39);" value="Common" vertex="1">
+          <mxGeometry height="24" width="217" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-143" parent="Vak-P5ijVu123JkOz5qO-141" style="text;fontSize=16;strokeColor=none;fillColor=#D9F1D6;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;" value="Core" vertex="1">
+          <mxGeometry height="24" width="217" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Vak-P5ijVu123JkOz5qO-142" parent="Vak-P5ijVu123JkOz5qO-141" style="text;fontSize=16;strokeColor=none;fillColor=light-dark(#F8D5D1,#482A27);align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Arial;fontColor=#28253D;fillStyle=auto;" value="Contextual" vertex="1">
+          <mxGeometry height="24" width="217" y="108" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
