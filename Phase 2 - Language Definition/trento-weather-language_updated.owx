@@ -1,0 +1,1499 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://knowdive.disi.unitn.it/ontology/trento-weather-language"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://knowdive.disi.unitn.it/ontology/trento-weather-language">
+    <Prefix name="" IRI="http://knowdive.disi.unitn.it/etype#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <Literal xml:lang="en">Trento Weather Language Teleontology</Literal>
+    </Annotation>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Air_Quality_Station"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Dry_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Record"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Frost_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Growing_Season"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Heavy_Precipitation_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Hot_Dry_Day"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Hot_Dry_Spell"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Location"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Model_Grid_Location"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Reporting_Interval"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Source_Dataset"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Study_Area"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Weather_Station"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI=":trento_weather_Wet_Day"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI=":has_trento_weather_applies_at"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI=":has_trento_weather_associated_records"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI=":has_trento_weather_comes_from_dataset"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI=":has_trento_weather_contains_days"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI=":has_trento_weather_covers_interval"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI=":has_trento_weather_describes_variable"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI=":has_trento_weather_located_in"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI=":has_trento_weather_occurs_during"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_aggregation_type"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_dataset_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_date"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_day_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_definition"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_duration_in_days"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_duration_in_seconds"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_elevation"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_end_time"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_interval_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_valid_hour_count"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_latitude"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_location_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_longitude"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_lower_layer_boundary_depth"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_measurement_height"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_name"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_numeric_value"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_origin_type"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_provider"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_quality_code"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_record_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_season_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_source_url"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_spatial_resolution"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_spell_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_start_time"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_station_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_study_area_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_unit_symbol"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_upper_layer_boundary_depth"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_is_confirmed"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_validity_status"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_variable_identifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI=":has_trento_weather_year"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Air_Temperature"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Atmospheric_Pressure"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Mean_Sea_Level_Pressure"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Nitrogen_Dioxide_Concentration"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Ozone_Concentration"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_PM10_Concentration"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_PM2_5_Concentration"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Rainfall"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Relative_Humidity"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Snowfall"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Sunshine_Duration"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Surface_Air_Pressure"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Total_Precipitation"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Volumetric_Soil_Moisture"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Wind_Direction"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Wind_Speed"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+    </Declaration>
+    <SubClassOf>
+        <Class abbreviatedIRI=":trento_weather_Air_Quality_Station"/>
+        <Class abbreviatedIRI=":trento_weather_Location"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI=":trento_weather_Dry_Day"/>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Day"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI=":trento_weather_Frost_Day"/>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Day"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI=":trento_weather_Heavy_Precipitation_Day"/>
+        <Class abbreviatedIRI=":trento_weather_Wet_Day"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI=":trento_weather_Hot_Dry_Day"/>
+        <Class abbreviatedIRI=":trento_weather_Dry_Day"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI=":trento_weather_Model_Grid_Location"/>
+        <Class abbreviatedIRI=":trento_weather_Location"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI=":trento_weather_Weather_Station"/>
+        <Class abbreviatedIRI=":trento_weather_Location"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI=":trento_weather_Wet_Day"/>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Day"/>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class abbreviatedIRI=":trento_weather_Wet_Day"/>
+        <Class abbreviatedIRI=":trento_weather_Dry_Day"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class abbreviatedIRI=":trento_weather_Weather_Station"/>
+        <Class abbreviatedIRI=":trento_weather_Air_Quality_Station"/>
+        <Class abbreviatedIRI=":trento_weather_Model_Grid_Location"/>
+    </DisjointClasses>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Air_Temperature"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Atmospheric_Pressure"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Mean_Sea_Level_Pressure"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Nitrogen_Dioxide_Concentration"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Ozone_Concentration"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_PM10_Concentration"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_PM2_5_Concentration"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Rainfall"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Relative_Humidity"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Snowfall"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Sunshine_Duration"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Surface_Air_Pressure"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Total_Precipitation"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Volumetric_Soil_Moisture"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Wind_Direction"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI=":trento_weather_Environmental_Variable"/>
+        <NamedIndividual abbreviatedIRI=":trento_weather_Wind_Speed"/>
+    </ClassAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_aggregation_type</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:statType (close). Schema.org describes a statistical variable. The project records the operation on each environmental record.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_aggregation_type</AbbreviatedIRI>
+        <Literal xml:lang="en">Aggregation type</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_aggregation_type</AbbreviatedIRI>
+        <IRI>https://schema.org/statType</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_applies_at</AbbreviatedIRI>
+        <Literal xml:lang="en">dcterms:spatial (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_applies_at</AbbreviatedIRI>
+        <Literal xml:lang="en">Applies at</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_applies_at</AbbreviatedIRI>
+        <IRI>http://purl.org/dc/terms/spatial</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_associated_records</AbbreviatedIRI>
+        <Literal xml:lang="en">dcterms:relation (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_associated_records</AbbreviatedIRI>
+        <Literal xml:lang="en">Associated records</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_associated_records</AbbreviatedIRI>
+        <IRI>http://purl.org/dc/terms/relation</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_comes_from_dataset</AbbreviatedIRI>
+        <Literal xml:lang="en">dcterms:source (close). Covers both extraction from a source and derivation from it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_comes_from_dataset</AbbreviatedIRI>
+        <Literal xml:lang="en">Comes from dataset</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_comes_from_dataset</AbbreviatedIRI>
+        <IRI>http://purl.org/dc/terms/source</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_contains_days</AbbreviatedIRI>
+        <Literal xml:lang="en">dcterms:hasPart (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_contains_days</AbbreviatedIRI>
+        <Literal xml:lang="en">Contains days</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_contains_days</AbbreviatedIRI>
+        <IRI>http://purl.org/dc/terms/hasPart</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_covers_interval</AbbreviatedIRI>
+        <Literal xml:lang="en">dcterms:temporal (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_covers_interval</AbbreviatedIRI>
+        <Literal xml:lang="en">Covers interval</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_covers_interval</AbbreviatedIRI>
+        <IRI>http://purl.org/dc/terms/temporal</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_dataset_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_dataset_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Dataset identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_dataset_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_date</AbbreviatedIRI>
+        <Literal xml:lang="en">xsd:date (value). A reference for the meaning of the value only.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_date</AbbreviatedIRI>
+        <Literal xml:lang="en">Date</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_date</AbbreviatedIRI>
+        <AbbreviatedIRI>xsd:date</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_day_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_day_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Day identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_day_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_definition</AbbreviatedIRI>
+        <Literal xml:lang="en">skos:definition (close). The project stores the definition as a text value.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_definition</AbbreviatedIRI>
+        <Literal xml:lang="en">Definition</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_definition</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2004/02/skos/core#definition</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_describes_variable</AbbreviatedIRI>
+        <Literal xml:lang="en">sosa:observedProperty (close). The local relation also applies to model estimates.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_describes_variable</AbbreviatedIRI>
+        <Literal xml:lang="en">Describes variable</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_describes_variable</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/sosa/observedProperty</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_duration_in_days</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:duration (close). The project counts qualifying days within a spell.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_duration_in_days</AbbreviatedIRI>
+        <Literal xml:lang="en">Duration in days</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_duration_in_days</AbbreviatedIRI>
+        <IRI>https://schema.org/duration</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_duration_in_seconds</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:duration (close). The project records a count of elapsed seconds.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_duration_in_seconds</AbbreviatedIRI>
+        <Literal xml:lang="en">Duration in seconds</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_duration_in_seconds</AbbreviatedIRI>
+        <IRI>https://schema.org/duration</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_elevation</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:elevation (close)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_elevation</AbbreviatedIRI>
+        <Literal xml:lang="en">Elevation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_elevation</AbbreviatedIRI>
+        <IRI>https://schema.org/elevation</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_end_time</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:endTime (close)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_end_time</AbbreviatedIRI>
+        <Literal xml:lang="en">End time</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_end_time</AbbreviatedIRI>
+        <IRI>https://schema.org/endTime</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_interval_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_interval_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Interval identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_interval_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+        <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_is_confirmed</AbbreviatedIRI>
+        <Literal xml:lang="en">Project term. True when the day has at least 18 valid hourly records.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_is_confirmed</AbbreviatedIRI>
+        <Literal xml:lang="en">Is confirmed</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_latitude</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:latitude</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_latitude</AbbreviatedIRI>
+        <Literal xml:lang="en">Latitude</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_latitude</AbbreviatedIRI>
+        <IRI>https://schema.org/latitude</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_located_in</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:containedInPlace</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_located_in</AbbreviatedIRI>
+        <Literal xml:lang="en">Located in</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_located_in</AbbreviatedIRI>
+        <IRI>https://schema.org/containedInPlace</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_location_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_location_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Location identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_location_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_longitude</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:longitude</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_longitude</AbbreviatedIRI>
+        <Literal xml:lang="en">Longitude</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_longitude</AbbreviatedIRI>
+        <IRI>https://schema.org/longitude</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_lower_layer_boundary_depth</AbbreviatedIRI>
+        <Literal xml:lang="en">Project term. For Open-Meteo soil_moisture_0_to_7cm the lower boundary is 0.07 m.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_lower_layer_boundary_depth</AbbreviatedIRI>
+        <Literal xml:lang="en">Lower layer boundary depth</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_lower_layer_boundary_depth</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_measurement_height</AbbreviatedIRI>
+        <Literal xml:lang="en">Project term. For example, Open-Meteo temperature_2m specifies a height of 2 m.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_measurement_height</AbbreviatedIRI>
+        <Literal xml:lang="en">Measurement height</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_measurement_height</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_name</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:name</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_name</AbbreviatedIRI>
+        <Literal xml:lang="en">Name</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_name</AbbreviatedIRI>
+        <IRI>https://schema.org/name</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_numeric_value</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:value (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_numeric_value</AbbreviatedIRI>
+        <Literal xml:lang="en">Numeric value</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_numeric_value</AbbreviatedIRI>
+        <IRI>https://schema.org/value</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_occurs_during</AbbreviatedIRI>
+        <Literal xml:lang="en">Project term. The project relates days and spells to a Growing Season.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_occurs_during</AbbreviatedIRI>
+        <Literal xml:lang="en">Occurs during</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_origin_type</AbbreviatedIRI>
+        <Literal xml:lang="en">Project term. The project distinguishes measured from modeled values.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_origin_type</AbbreviatedIRI>
+        <Literal xml:lang="en">Origin type</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_provider</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:provider (close). The project stores the provider name as text.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_provider</AbbreviatedIRI>
+        <Literal xml:lang="en">Provider</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_provider</AbbreviatedIRI>
+        <IRI>https://schema.org/provider</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_quality_code</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Meteotrentino quality_code</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_quality_code</AbbreviatedIRI>
+        <Literal xml:lang="en">Quality code</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_record_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_record_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Record identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_record_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_season_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_season_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Season identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_season_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_source_url</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:url (close)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_source_url</AbbreviatedIRI>
+        <Literal xml:lang="en">Source URL</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_source_url</AbbreviatedIRI>
+        <IRI>https://schema.org/url</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_spatial_resolution</AbbreviatedIRI>
+        <Literal xml:lang="en">dcat:spatialResolutionInMeters (close). The project records grid spacing at a model grid location.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_spatial_resolution</AbbreviatedIRI>
+        <Literal xml:lang="en">Spatial resolution</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_spatial_resolution</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/dcat#spatialResolutionInMeters</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_spell_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_spell_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Spell identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_spell_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_start_time</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:startTime (close)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_start_time</AbbreviatedIRI>
+        <Literal xml:lang="en">Start time</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_start_time</AbbreviatedIRI>
+        <IRI>https://schema.org/startTime</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_station_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_station_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Station identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_station_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_study_area_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_study_area_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Study area identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_study_area_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_unit_symbol</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:unitText (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_unit_symbol</AbbreviatedIRI>
+        <Literal xml:lang="en">Unit symbol</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_unit_symbol</AbbreviatedIRI>
+        <IRI>https://schema.org/unitText</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_upper_layer_boundary_depth</AbbreviatedIRI>
+        <Literal xml:lang="en">Project term. For Open-Meteo soil_moisture_0_to_7cm the upper boundary is 0 m.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_upper_layer_boundary_depth</AbbreviatedIRI>
+        <Literal xml:lang="en">Upper layer boundary depth</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_upper_layer_boundary_depth</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+        <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_valid_hour_count</AbbreviatedIRI>
+        <Literal xml:lang="en">Project term. Number of valid hourly records in the day (quality_code in {1,2,3}).</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_valid_hour_count</AbbreviatedIRI>
+        <Literal xml:lang="en">Valid hour count</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_validity_status</AbbreviatedIRI>
+        <Literal xml:lang="en">Project term. The project checks eligibility for analysis separately from the provider’s quality flag.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_validity_status</AbbreviatedIRI>
+        <Literal xml:lang="en">Validity status</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_variable_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:identifier (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_variable_identifier</AbbreviatedIRI>
+        <Literal xml:lang="en">Variable identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_variable_identifier</AbbreviatedIRI>
+        <IRI>https://schema.org/identifier</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:has_trento_weather_year</AbbreviatedIRI>
+        <Literal xml:lang="en">xsd:gYear (value). A reference for the meaning of the value only.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:has_trento_weather_year</AbbreviatedIRI>
+        <Literal xml:lang="en">Year</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:has_trento_weather_year</AbbreviatedIRI>
+        <AbbreviatedIRI>xsd:gYear</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Air_Quality_Station</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:Place (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Air_Quality_Station</AbbreviatedIRI>
+        <Literal xml:lang="en">Air Quality Station</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Air_Quality_Station</AbbreviatedIRI>
+        <IRI>https://schema.org/Place</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Air_Temperature</AbbreviatedIRI>
+        <Literal xml:lang="en">Home Weather Temperature. Open-Meteo temperature_2m, temperature_2m_max, temperature_2m_min, temperature_2m_mean.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Air_Temperature</AbbreviatedIRI>
+        <Literal xml:lang="en">Air Temperature</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Air_Temperature</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Air_Temperature</AbbreviatedIRI>
+        <IRI>https://www.auto.tuwien.ac.at/downloads/thinkhome/ontology/WeatherOntology.owl#Temperature</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Atmospheric_Pressure</AbbreviatedIRI>
+        <Literal xml:lang="en">Home Weather AtmosphericPressure (broader). Open-Meteo surface_pressure and pressure_msl use distinct reference levels.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Atmospheric_Pressure</AbbreviatedIRI>
+        <Literal xml:lang="en">Atmospheric Pressure</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Atmospheric_Pressure</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Atmospheric_Pressure</AbbreviatedIRI>
+        <IRI>https://www.auto.tuwien.ac.at/downloads/thinkhome/ontology/WeatherOntology.owl#AtmosphericPressure</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Dry_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">ETCCDI CDD criterion. Uses the daily total precipitation threshold in CDD. Days can be left unclassified in case of missing data.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Dry_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">Dry Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Dry_Day</AbbreviatedIRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Frost_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">ETCCDI FD criterion. A confirmed Environmental Day with daily minimum temperature below 0 °C.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Frost_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">Frost Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Frost_Day</AbbreviatedIRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">xsd:date and time:ProperInterval (components).</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">Environmental Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Day</AbbreviatedIRI>
+        <AbbreviatedIRI>xsd:date</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Day</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2006/time#ProperInterval</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Record</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:Observation (close). The record can hold either a station measurement or a model estimate.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Record</AbbreviatedIRI>
+        <Literal xml:lang="en">Environmental Record</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Record</AbbreviatedIRI>
+        <IRI>https://schema.org/Observation</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Variable</AbbreviatedIRI>
+        <Literal xml:lang="en">sosa:ObservableProperty</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Variable</AbbreviatedIRI>
+        <Literal xml:lang="en">Environmental Variable</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Environmental_Variable</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/sosa/ObservableProperty</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Growing_Season</AbbreviatedIRI>
+        <Literal xml:lang="en">USDA NALT, growing season (broader). The project fixes calendar dates for comparison across years.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Growing_Season</AbbreviatedIRI>
+        <Literal xml:lang="en">Growing Season</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Growing_Season</AbbreviatedIRI>
+        <IRI>https://lod.nal.usda.gov/nalt/26899</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Heavy_Precipitation_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">ETCCDI R20mm criterion. Uses the daily precipitation threshold from the annual R20mm count.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Heavy_Precipitation_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">Heavy Precipitation Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Heavy_Precipitation_Day</AbbreviatedIRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Hot_Dry_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">ETCCDI CDD criterion and project rules. The project adds a maximum temperature threshold and an April–September restriction to the dry-day conditions.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Hot_Dry_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">Hot Dry Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Hot_Dry_Day</AbbreviatedIRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Hot_Dry_Spell</AbbreviatedIRI>
+        <Literal xml:lang="en">Project extension of the ETCCDI CDD criterion. The project counts only consecutive qualifying hot dry days.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Hot_Dry_Spell</AbbreviatedIRI>
+        <Literal xml:lang="en">Hot Dry Spell</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Hot_Dry_Spell</AbbreviatedIRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Location</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:Place</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Location</AbbreviatedIRI>
+        <Literal xml:lang="en">Location</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Location</AbbreviatedIRI>
+        <IRI>https://schema.org/Place</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Mean_Sea_Level_Pressure</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo pressure_msl</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Mean_Sea_Level_Pressure</AbbreviatedIRI>
+        <Literal xml:lang="en">Mean Sea Level Pressure</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Mean_Sea_Level_Pressure</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Model_Grid_Location</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:Place (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Model_Grid_Location</AbbreviatedIRI>
+        <Literal xml:lang="en">Model Grid Location</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Model_Grid_Location</AbbreviatedIRI>
+        <IRI>https://schema.org/Place</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Nitrogen_Dioxide_Concentration</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo nitrogen_dioxide and APPA Biossido di Azoto</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Nitrogen_Dioxide_Concentration</AbbreviatedIRI>
+        <Literal xml:lang="en">Nitrogen Dioxide Concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Nitrogen_Dioxide_Concentration</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/air-quality-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Ozone_Concentration</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo ozone and APPA Ozono</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Ozone_Concentration</AbbreviatedIRI>
+        <Literal xml:lang="en">Ozone Concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Ozone_Concentration</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/air-quality-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_PM10_Concentration</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo pm10 and APPA PM10</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_PM10_Concentration</AbbreviatedIRI>
+        <Literal xml:lang="en">PM10 Concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_PM10_Concentration</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/air-quality-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_PM2_5_Concentration</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo pm2_5 and APPA PM2.5</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_PM2_5_Concentration</AbbreviatedIRI>
+        <Literal xml:lang="en">PM2.5 Concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_PM2_5_Concentration</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/air-quality-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Rainfall</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo rain</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Rainfall</AbbreviatedIRI>
+        <Literal xml:lang="en">Rainfall</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Rainfall</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Relative_Humidity</AbbreviatedIRI>
+        <Literal xml:lang="en">Home Weather Humidity. Open-Meteo relative_humidity_2m.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Relative_Humidity</AbbreviatedIRI>
+        <Literal xml:lang="en">Relative Humidity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Relative_Humidity</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Relative_Humidity</AbbreviatedIRI>
+        <IRI>https://www.auto.tuwien.ac.at/downloads/thinkhome/ontology/WeatherOntology.owl#Humidity</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Reporting_Interval</AbbreviatedIRI>
+        <Literal xml:lang="en">time:Interval</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Reporting_Interval</AbbreviatedIRI>
+        <Literal xml:lang="en">Reporting Interval</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Reporting_Interval</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2006/time#Interval</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Snowfall</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo snowfall</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Snowfall</AbbreviatedIRI>
+        <Literal xml:lang="en">Snowfall</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Snowfall</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Source_Dataset</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:Dataset</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Source_Dataset</AbbreviatedIRI>
+        <Literal xml:lang="en">Source Dataset</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Source_Dataset</AbbreviatedIRI>
+        <IRI>https://schema.org/Dataset</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Study_Area</AbbreviatedIRI>
+        <Literal xml:lang="en">schema:Place (broader)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Study_Area</AbbreviatedIRI>
+        <Literal xml:lang="en">Study Area</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Study_Area</AbbreviatedIRI>
+        <IRI>https://schema.org/Place</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Sunshine_Duration</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo sunshine_duration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Sunshine_Duration</AbbreviatedIRI>
+        <Literal xml:lang="en">Sunshine Duration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Sunshine_Duration</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Surface_Air_Pressure</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo surface_pressure</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Surface_Air_Pressure</AbbreviatedIRI>
+        <Literal xml:lang="en">Surface Air Pressure</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Surface_Air_Pressure</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Total_Precipitation</AbbreviatedIRI>
+        <Literal xml:lang="en">Home Weather Precipitation. Open-Meteo precipitation, precipitation_sum.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Total_Precipitation</AbbreviatedIRI>
+        <Literal xml:lang="en">Total Precipitation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Total_Precipitation</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Total_Precipitation</AbbreviatedIRI>
+        <IRI>https://www.auto.tuwien.ac.at/downloads/thinkhome/ontology/WeatherOntology.owl#Precipitation</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Volumetric_Soil_Moisture</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo soil_moisture_0_to_7cm</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Volumetric_Soil_Moisture</AbbreviatedIRI>
+        <Literal xml:lang="en">Volumetric Soil Moisture</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Volumetric_Soil_Moisture</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Weather_Station</AbbreviatedIRI>
+        <Literal xml:lang="en">Climate Analysis Ontology, Station (close). Wu et al., LinkClimate (2022), Table 1. The local term refers specifically to a weather monitoring site.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Weather_Station</AbbreviatedIRI>
+        <Literal xml:lang="en">Weather Station</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Weather_Station</AbbreviatedIRI>
+        <IRI>https://doi.org/10.1016/j.cageo.2022.105215</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Wet_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">ETCCDI wet-day criterion. Uses the daily threshold in the wet-day definition for SDII.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Wet_Day</AbbreviatedIRI>
+        <Literal xml:lang="en">Wet Day</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Wet_Day</AbbreviatedIRI>
+        <IRI>https://climate-scenarios.canada.ca/?page=climdex-indices</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Wind_Direction</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo wind_direction_100m</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Wind_Direction</AbbreviatedIRI>
+        <Literal xml:lang="en">Wind Direction</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Wind_Direction</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI=":trento_weather_source_alignment"/>
+        <AbbreviatedIRI>:trento_weather_Wind_Speed</AbbreviatedIRI>
+        <Literal xml:lang="en">Source field or label. Open-Meteo wind_speed_10m_max and wind_speed_100m</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_Wind_Speed</AbbreviatedIRI>
+        <Literal xml:lang="en">Wind Speed</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:seeAlso"/>
+        <AbbreviatedIRI>:trento_weather_Wind_Speed</AbbreviatedIRI>
+        <IRI>https://open-meteo.com/en/docs/historical-weather-api</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>:trento_weather_source_alignment</AbbreviatedIRI>
+        <Literal xml:lang="en">Source alignment</Literal>
+    </AnnotationAssertion>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
