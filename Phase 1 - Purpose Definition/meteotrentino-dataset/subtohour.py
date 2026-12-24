@@ -5,7 +5,7 @@ OUTPUT_FILE   = 'data/meteotrentino_hourly.csv'
 VALID_QUALITY = {1, 2, 3}
 
 # Regole di aggregazione per serie (vedi README)
-#   10.00  = precipitazione 5-min (mm)      -> somma, ora completa (12/12)
+#   10.00  = precipitazione 5-min (mm)      -> somma-, ora completa (12/12)
 #   400.00 = temperatura istantanea (°C)    -> media, almeno mezz'ora (>=6/12)
 SERIES_RULES = {
     '10.00':  {'func': 'sum',  'min_records': 12},
